@@ -6,6 +6,7 @@
   <title>Pathfinding Visualizer</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="grid.js"></script>
+  <script defer src="editor.js"></script>
 </head>
 <body>
   <header>
@@ -20,13 +21,15 @@
       <div class="heading">
         <h2 id="title">Search grid</h2>
         <span id="size"></span>
+        <button id="reset" type="button">Reset board</button>
       </div>
-      <canvas aria-label="Search grid" aria-describedby="description">Canvas support is required to display the grid.</canvas>
+      <canvas aria-label="Search grid" aria-describedby="instructions description">Canvas support is required to display the grid.</canvas>
       <ul aria-label="Grid legend">
         <li><i class="start"></i>Start</li>
         <li><i class="goal"></i>Goal</li>
-        <li><i></i>Empty cell</li>
+        <li><i class="wall"></i>Wall</li>
       </ul>
+      <p id="instructions">Drag from an empty cell to draw walls. Start on a wall to erase. Drag either marker to move it.</p>
       <p id="description" hidden></p>
     </section>
   </main>
