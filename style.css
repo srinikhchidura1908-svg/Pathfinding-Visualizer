@@ -34,3 +34,21 @@ li { gap: 8px; font-size: 14px; color: #c7d3e6; }
 i { width: 14px; height: 14px; background: var(--cell); outline: 1px solid #566a86; border-radius: 2px; }
 .start, .goal { outline: none; border-radius: 50%; background: var(--start); }
 .goal { background: var(--goal); box-shadow: inset 0 0 0 3px var(--goal), inset 0 0 0 5px var(--cell); }
+
+:root { --wall: #91a6c6; }
+.wall { background: var(--wall); outline: none; }
+canvas { touch-action: none; cursor: crosshair; user-select: none; }
+.heading { gap: 12px; flex-wrap: wrap; }
+#size { margin-right: auto; }
+button {
+  background: #192942;
+  border: 1px solid #425776;
+  border-radius: 8px;
+  color: inherit;
+  font: 600 14px system-ui;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+button:hover { background: #253a57; }
+button:focus-visible { outline: 2px solid var(--start); }
+#instructions { font-size: 14px; color: #b0bfd5; line-height: 1.6; }

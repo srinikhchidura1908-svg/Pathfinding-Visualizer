@@ -15,13 +15,23 @@ function drawGrid(canvas, board) {
   const { rows, columns, start, goal } = board;
   const ratio = window.devicePixelRatio || 1;
   const bounds = canvas.getBoundingClientRect();
-  canvas.width = Math.round(bounds.width * ratio);
-  canvas.height = Math.round(bounds.height * ratio);
+  const pixelWidth = Math.round(bounds.width * ratio);
+  const pixelHeight = Math.round(bounds.height * ratio);
+  if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+  if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
   const ctx = canvas.getContext("2d");
   const styles = getComputedStyle(canvas);
   const color = name => styles.getPropertyValue("--" + name).trim();
   const width = canvas.width / columns;
   const height = canvas.height / rows;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = color("wall");
+  board.cells.forEach((cells, row) => {
+    cells.forEach((cell, col) => {
+      if (cell === "wall") ctx.fillRect(col * width, row * height, width, height);
+    });
+  });
 
   ctx.fillStyle = color("line");
   for (let col = 1; col < columns; col++) {
@@ -50,6 +60,9 @@ const canvas = document.querySelector("canvas");
 canvas.style.aspectRatio = board.columns + " / " + board.rows;
 document.querySelector("#size").textContent = board.columns + " × " + board.rows;
 const position = cell => "row " + (cell.row + 1) + ", column " + (cell.col + 1);
-document.querySelector("#description").textContent =
-  "Start at " + position(board.start) + ". Goal at " + position(board.goal) + ".";
-new ResizeObserver(() => drawGrid(canvas, board)).observe(canvas);
+function renderBoard() {
+  drawGrid(canvas, board);
+  document.querySelector("#description").textContent =
+    "Start at " + position(board.start) + ". Goal at " + position(board.goal) + ".";
+}
+new ResizeObserver(renderBoard).observe(canvas);
