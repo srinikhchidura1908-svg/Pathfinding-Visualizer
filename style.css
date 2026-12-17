@@ -1,0 +1,36 @@
+:root {
+  --start: #45e3b3;
+  --goal: #ff886c;
+  --cell: #152339;
+  --line: #30425a;
+  background: #0a1120;
+  color: #f1f5ff;
+  font: 16px system-ui, sans-serif;
+}
+body { margin: 0; }
+header, .heading, ul, li { display: flex; align-items: center; }
+header {
+  gap: 12px;
+  padding: 18px 5vw;
+  border-bottom: 1px solid #233147;
+}
+svg { color: var(--start); }
+h1, h2 { margin: 0; font-weight: 600; letter-spacing: -.035em; }
+h1 { font-size: clamp(18px, 3vw, 23px); }
+h2 { font-size: clamp(20px, 3vw, 28px); }
+main { width: min(90%, 1200px, 144vh); margin: 5vh auto; }
+.heading { justify-content: space-between; margin-bottom: 18px; }
+#size { font: 14px monospace; color: #b0bfd5; }
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--cell);
+  border-radius: 8px;
+  outline: 1px solid var(--line);
+}
+ul { margin: 20px 0; padding: 0; gap: clamp(14px, 3vw, 34px); flex-wrap: wrap; }
+li { gap: 8px; font-size: 14px; color: #c7d3e6; }
+i { width: 14px; height: 14px; background: var(--cell); outline: 1px solid #566a86; border-radius: 2px; }
+.start, .goal { outline: none; border-radius: 50%; background: var(--start); }
+.goal { background: var(--goal); box-shadow: inset 0 0 0 3px var(--goal), inset 0 0 0 5px var(--cell); }
