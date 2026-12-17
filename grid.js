@@ -11,7 +11,7 @@ function createBoard(rows, columns) {
   };
 }
 
-function drawGrid(canvas, board) {
+function drawGrid(canvas, board, result) {
   const { rows, columns, start, goal } = board;
   const ratio = window.devicePixelRatio || 1;
   const bounds = canvas.getBoundingClientRect();
@@ -32,6 +32,17 @@ function drawGrid(canvas, board) {
       if (cell === "wall") ctx.fillRect(col * width, row * height, width, height);
     });
   });
+
+  if (result) {
+    for (const layer of ["visited", "path"]) {
+      ctx.fillStyle = color(layer);
+      for (const { row, col } of result[layer]) {
+        if (row === start.row && col === start.col) continue;
+        if (row === goal.row && col === goal.col) continue;
+        ctx.fillRect(col * width, row * height, width, height);
+      }
+    }
+  }
 
   ctx.fillStyle = color("line");
   for (let col = 1; col < columns; col++) {
@@ -61,8 +72,25 @@ canvas.style.aspectRatio = board.columns + " / " + board.rows;
 document.querySelector("#size").textContent = board.columns + " × " + board.rows;
 const position = cell => "row " + (cell.row + 1) + ", column " + (cell.col + 1);
 function renderBoard() {
-  drawGrid(canvas, board);
+  drawGrid(canvas, board, searchResult);
   document.querySelector("#description").textContent =
     "Start at " + position(board.start) + ". Goal at " + position(board.goal) + ".";
 }
+let searchResult = null;
+const statusLine = document.querySelector("#result");
+
+function clearResult() {
+  searchResult = null;
+  statusLine.textContent = "Breadth-first search finds a route with the fewest steps.";
+}
+
+document.querySelector("#run").addEventListener("click", () => {
+  searchResult = bfs(board);
+  const steps = searchResult.path.length - 1;
+  const summary = steps < 0 ? "No path" : "Shortest path: " + steps + (steps === 1 ? " step" : " steps");
+  statusLine.textContent = summary + " · Visited: " + searchResult.visited.length;
+  renderBoard();
+});
+
+clearResult();
 new ResizeObserver(renderBoard).observe(canvas);

@@ -37,9 +37,11 @@ function extendStroke(cell) {
   if (cell) {
     if (stroke.marker) {
       if (!markerAt(cell) && board.cells[cell.row][cell.col] === "empty") {
+        clearResult();
         board[stroke.marker] = cell;
       }
     } else {
+      clearResult();
       paintLine(stroke.last || cell, cell, stroke.terrain);
     }
     renderBoard();
@@ -82,6 +84,7 @@ for (const type of ["pointercancel", "lostpointercapture"]) {
 
 document.querySelector("#reset").addEventListener("click", () => {
   stroke = null;
+  clearResult();
   Object.assign(board, createBoard(board.rows, board.columns));
   renderBoard();
 });

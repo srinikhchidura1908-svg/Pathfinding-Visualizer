@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pathfinding Visualizer</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="wasm/pathfinding.js"></script>
+  <script defer src="bfs.js"></script>
   <script defer src="grid.js"></script>
   <script defer src="editor.js"></script>
 </head>
@@ -21,13 +23,18 @@
       <div class="heading">
         <h2 id="title">Search grid</h2>
         <span id="size"></span>
+        <button id="run" disabled type="button">Run BFS</button>
         <button id="reset" type="button">Reset board</button>
       </div>
+
       <canvas aria-label="Search grid" aria-describedby="instructions description">Canvas support is required to display the grid.</canvas>
+      <p id="result" role="status"></p>
       <ul aria-label="Grid legend">
         <li><i class="start"></i>Start</li>
         <li><i class="goal"></i>Goal</li>
         <li><i class="wall"></i>Wall</li>
+        <li><i class="visited"></i>Visited</li>
+        <li><i class="path"></i>Shortest path</li>
       </ul>
       <p id="instructions">Drag from an empty cell to draw walls. Start on a wall to erase. Drag either marker to move it.</p>
       <p id="description" hidden></p>
