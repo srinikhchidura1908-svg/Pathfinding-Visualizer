@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pathfinding Visualizer</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="wasm/pathfinding.js"></script>
   <script defer src="bfs.js"></script>
   <script defer src="grid.js"></script>
   <script defer src="editor.js"></script>
@@ -22,7 +23,7 @@
       <div class="heading">
         <h2 id="title">Search grid</h2>
         <span id="size"></span>
-        <button id="run" type="button">Run BFS</button>
+        <button id="run" disabled type="button">Run BFS</button>
         <button id="reset" type="button">Reset board</button>
       </div>
 

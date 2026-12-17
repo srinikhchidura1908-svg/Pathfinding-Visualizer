@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const bfs = require("./bfs");
+const { bfs, ready } = require("./bfs");
+test.before(() => ready);
 
 function solve(lines) {
   const board = {};

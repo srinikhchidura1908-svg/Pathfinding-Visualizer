@@ -1,6 +1,6 @@
 # Pathfinding Visualizer roadmap
 
-The first release lets someone draw a map, watch a search, then compare four algorithms on the same map. Use HTML5 Canvas and plain JavaScript. Keep search functions independent of rendering so they can be tested without a browser.
+The first release lets someone draw a map, watch a search, then compare four algorithms on the same map. Use HTML5 Canvas and JavaScript for the interface and C++ compiled to WebAssembly for search algorithms. Keep search functions independent of rendering so they can be tested without a browser.
 
 ## Feature branches in merge order
 
