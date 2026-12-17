@@ -52,3 +52,14 @@ button {
 button:hover { background: #253a57; }
 button:focus-visible { outline: 2px solid var(--start); }
 #instructions { font-size: 14px; color: #b0bfd5; line-height: 1.6; }
+
+:root { --visited: #285587; --path: #ffd16b; }
+.visited { background: var(--visited); }
+.path { background: var(--path); outline: none; }
+#run { background: var(--start); color: #0a2123; border-color: transparent; }
+#run:hover { background: #82f4d0; }
+#result { color: #ceddf0; margin: 16px 0; font-size: 15px; }
+@media (max-width: 540px) {
+  .heading h2 { flex: 1 0 55%; }
+  .heading button { flex: 1; }
+}
