@@ -77,20 +77,4 @@ function renderBoard() {
     "Start at " + position(board.start) + ". Goal at " + position(board.goal) + ".";
 }
 let searchResult = null;
-const statusLine = document.querySelector("#result");
-
-function clearResult() {
-  searchResult = null;
-  statusLine.textContent = "Breadth-first search finds a route with the fewest steps.";
-}
-
-document.querySelector("#run").addEventListener("click", () => {
-  searchResult = bfs(board);
-  const steps = searchResult.path.length - 1;
-  const summary = steps < 0 ? "No path" : "Shortest path: " + steps + (steps === 1 ? " step" : " steps");
-  statusLine.textContent = summary + " · Visited: " + searchResult.visited.length;
-  renderBoard();
-});
-
-clearResult();
 new ResizeObserver(renderBoard).observe(canvas);
