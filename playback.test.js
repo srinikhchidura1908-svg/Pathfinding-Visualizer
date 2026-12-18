@@ -10,7 +10,7 @@ function setup(path = [0, 2]) {
   const frames = new Set();
   const context = {
     board: {}, searchResult: null,
-    bfs: () => ({ visited: [0, 1, 2], path }),
+    search: () => ({ visited: [0, 1, 2], path }),
     document: {
       querySelector(selector) {
         return controls[selector] ??= {
@@ -67,4 +67,18 @@ test("instant mode finishes unreachable searches", () => {
   assert.equal(tick(16).visited.length, 3);
   assert.match(controls["#result"].textContent, /No path/);
   assert.equal(frames.size, 0);
+});
+
+test("switching to DFS cancels playback and updates the route label", () => {
+  const { controls, tick, frames } = setup();
+  tick(10);
+  controls["#algorithm"].value = "dfs";
+  controls["#algorithm"].change();
+  assert.equal(frames.size, 0);
+  assert.equal(tick(50), null);
+  assert.equal(controls["#run"].textContent, "Run DFS");
+  controls["#speed"].value = "0";
+  controls["#run"].click();
+  tick(16);
+  assert.match(controls["#result"].textContent, /^DFS path/);
 });

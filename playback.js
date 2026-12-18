@@ -5,6 +5,9 @@ const pauseButton = document.querySelector("#pause");
 const clearButton = document.querySelector("#clear");
 const speed = document.querySelector("#speed");
 const progress = document.querySelector("progress");
+const algorithm = document.querySelector("#algorithm");
+const runButton = document.querySelector("#run");
+const pathLabel = document.querySelector("#path-label");
 let playback = null;
 
 function stopPlayback() {
@@ -19,7 +22,12 @@ function clearResult() {
   searchResult = null;
   clearButton.disabled = true;
   progress.value = 0;
-  statusLine.textContent = "Breadth-first search finds a route with the fewest steps.";
+  const isDFS = algorithm.value === "dfs";
+  runButton.textContent = isDFS ? "Run DFS" : "Run BFS";
+  pathLabel.textContent = isDFS ? "DFS path" : "Shortest path";
+  statusLine.textContent = isDFS
+    ? "Depth-first search follows one branch at a time. Its route may be longer."
+    : "Breadth-first search finds a route with the fewest steps.";
 }
 
 function scheduleFrame(run) {
@@ -42,20 +50,20 @@ function scheduleFrame(run) {
       stopPlayback();
       const distance = path.length - 1;
       const summary = distance < 0 ? "No path" :
-        "Shortest path: " + distance + (distance === 1 ? " step" : " steps");
+        pathLabel.textContent + ": " + distance + (distance === 1 ? " step" : " steps");
       statusLine.textContent = summary + " · Visited: " + visits;
       return;
     }
-    const phase = visits < visited.length ? "Exploring cells…" : "Tracing shortest path…";
+    const phase = visits < visited.length ? "Exploring cells…" : "Tracing path…";
     if (statusLine.textContent !== phase) statusLine.textContent = phase;
     scheduleFrame(run);
   });
 }
 
-document.querySelector("#run").addEventListener("click", () => {
+runButton.addEventListener("click", () => {
   clearResult();
   renderBoard();
-  const result = bfs(board);
+  const result = search(board, algorithm.value);
   progress.max = result.visited.length + result.path.length;
   playback = { result, time: 0, last: performance.now(), paused: false };
   pauseButton.disabled = false;
@@ -76,6 +84,11 @@ pauseButton.addEventListener("click", () => {
     playback.last = performance.now();
     scheduleFrame(playback);
   }
+});
+
+algorithm.addEventListener("change", () => {
+  clearResult();
+  renderBoard();
 });
 
 clearButton.addEventListener("click", () => {
