@@ -71,8 +71,8 @@ button:focus-visible { outline: 2px solid var(--start); }
   flex-wrap: wrap;
   margin-bottom: 16px;
 }
-.playback label { font-size: 14px; color: #c7d3e6; }
-.playback select {
+.algorithm, .playback label { font-size: 14px; color: #c7d3e6; }
+select {
   font: inherit;
   color: #f1f5ff;
   background: #152339;
@@ -89,4 +89,8 @@ progress { flex: 1 1 120px; height: 8px; accent-color: var(--start); }
   .playback button { padding-inline: 8px; }
   #pause { min-width: 78px; }
   progress { flex-basis: 100%; }
+}
+@media (max-width: 780px) {
+  .algorithm { flex: 1 0 100%; display: flex; align-items: center; gap: 6px; }
+  .algorithm select { flex: 1; min-width: 0; }
 }

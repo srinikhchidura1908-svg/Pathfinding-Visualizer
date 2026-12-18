@@ -6,7 +6,7 @@ const ready = (typeof module === "undefined"
   ? createPathfinding()
   : require("./wasm/pathfinding.js")()).then(instance => { engine = instance; });
 
-function bfs({ cells, start, goal }) {
+function search({ cells, start, goal }, algorithm) {
   const rows = cells.length;
   const cols = cells[0].length;
   const size = rows * cols;
@@ -23,7 +23,8 @@ function bfs({ cells, start, goal }) {
     const length = path + bytes;
     const heap = engine.HEAP32;
     heap.set(cells.flat().map(cell => Number(cell === "wall")), walls / 4);
-    const count = engine._bfs(walls, rows, cols, index(start), index(goal),
+    const execute = algorithm === 'dfs' ? engine._dfs : engine._bfs;
+    const count = execute(walls, rows, cols, index(start), index(goal),
       visits, path, length);
     const read = (ptr, n) => Array.from(heap.subarray(ptr / 4, ptr / 4 + n), point);
     return { visited: read(visits, count), path: read(path, heap[length / 4]) };
@@ -33,12 +34,12 @@ function bfs({ cells, start, goal }) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { bfs, ready };
+  module.exports = { search, ready };
 } else {
   ready.then(() => {
     document.querySelector("#run").disabled = false;
   }).catch(error => {
-    document.querySelector("#result").textContent = "BFS could not load. Reload the page to retry.";
+    document.querySelector("#result").textContent = "Search could not load. Reload the page to retry.";
     console.error(error);
   });
 }

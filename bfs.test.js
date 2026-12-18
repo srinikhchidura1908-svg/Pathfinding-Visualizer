@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { bfs, ready } = require("./bfs");
+const { search, ready } = require("./search");
 test.before(() => ready);
 
 function solve(lines) {
@@ -11,7 +11,7 @@ function solve(lines) {
     return symbol === "#" ? "wall" : "empty";
   }));
   const before = structuredClone(board);
-  const { visited, path } = bfs(board);
+  const { visited, path } = search(board, "bfs");
   assert.deepEqual(board, before);
   assert.equal(new Set(visited.map(c => c.row + "," + c.col)).size, visited.length);
   for (const cell of [...visited, ...path]) assert.equal(board.cells[cell.row][cell.col], "empty");
