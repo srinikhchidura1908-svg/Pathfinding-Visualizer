@@ -63,3 +63,30 @@ button:focus-visible { outline: 2px solid var(--start); }
   .heading h2 { flex: 1 0 55%; }
   .heading button { flex: 1; }
 }
+
+.playback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.playback label { font-size: 14px; color: #c7d3e6; }
+.playback select {
+  font: inherit;
+  color: #f1f5ff;
+  background: #152339;
+  border: 1px solid #425776;
+  border-radius: 8px;
+  margin-left: 4px;
+  padding: 10px 6px;
+}
+#pause { min-width: 96px; }
+button:disabled { opacity: .5; cursor: default; }
+progress { flex: 1 1 120px; height: 8px; accent-color: var(--start); }
+@media (max-width: 540px) {
+  .playback { gap: 8px; }
+  .playback button { padding-inline: 8px; }
+  #pause { min-width: 78px; }
+  progress { flex-basis: 100%; }
+}
