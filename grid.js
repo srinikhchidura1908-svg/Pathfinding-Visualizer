@@ -44,6 +44,27 @@ function drawGrid(canvas, board, result) {
     }
   }
 
+  // Keep heavy terrain visible on top of visited and route colors.
+  ctx.fillStyle = color("heavy");
+  ctx.strokeStyle = color("cell");
+  ctx.lineWidth = Math.max(1, width * 0.05);
+  board.cells.forEach((cells, row) => {
+    cells.forEach((cell, col) => {
+      if (cell !== "heavy") return;
+      const x = (col + 0.5) * width;
+      const y = (row + 0.5) * height;
+      const r = Math.min(width, height) * 0.32;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.lineTo(x + r, y);
+      ctx.lineTo(x, y + r);
+      ctx.lineTo(x - r, y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    });
+  });
+
   ctx.fillStyle = color("line");
   for (let col = 1; col < columns; col++) {
     ctx.fillRect(Math.round(col * width), 0, 1, canvas.height);
