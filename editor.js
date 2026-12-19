@@ -53,11 +53,12 @@ canvas.addEventListener("pointerdown", event => {
   if (stroke || event.button !== 0 || !event.isPrimary) return;
   const cell = cellAt(event);
   if (!cell) return;
+  const brush = document.querySelector("#brush").value;
   canvas.setPointerCapture(event.pointerId);
   stroke = {
     id: event.pointerId,
     marker: markerAt(cell),
-    terrain: board.cells[cell.row][cell.col] === "wall" ? "empty" : "wall"
+    terrain: board.cells[cell.row][cell.col] === brush ? "empty" : brush
   };
   extendStroke(cell);
 });

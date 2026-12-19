@@ -10,7 +10,7 @@ function setup(path = [0, 2]) {
   const frames = new Set();
   const context = {
     board: {}, searchResult: null,
-    search: () => ({ visited: [0, 1, 2], path }),
+    search: () => ({ visited: [0, 1, 2], path, cost: path.length ? 1 : null }),
     document: {
       querySelector(selector) {
         return controls[selector] ??= {
@@ -47,7 +47,7 @@ test("visits precede the route and pause excludes elapsed time", () => {
   assert.equal(tick(5).path.length, 0);
   assert.equal(tick(55).path.length, 2);
   assert.equal(frames.size, 0);
-  assert.match(controls["#result"].textContent, /1 step /);
+  assert.match(controls["#result"].textContent, /1 step · Cost: 1 /);
 });
 
 test("restart and clear reject stale callbacks", () => {

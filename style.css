@@ -94,3 +94,16 @@ progress { flex: 1 1 120px; height: 8px; accent-color: var(--start); }
   .algorithm { flex: 1 0 100%; display: flex; align-items: center; gap: 6px; }
   .algorithm select { flex: 1; min-width: 0; }
 }
+
+:root { --heavy: #d39cff; }
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  color: #c7d3e6;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.tools span { flex: 1 1 320px; line-height: 1.5; }
+.heavy { width: 11px; height: 11px; transform: rotate(45deg); background: var(--heavy); outline: none; }

@@ -49,16 +49,27 @@
         </label>
         <progress aria-label="Search playback" value="0" max="1"></progress>
       </div>
+      <div class="tools">
+        <label>Brush
+          <select id="brush">
+            <option value="wall">Wall</option>
+            <option value="heavy">Heavy (5)</option>
+            <option value="empty">Eraser</option>
+          </select>
+        </label>
+        <span>Normal cells cost 1. Heavy cells cost 5. BFS and DFS ignore costs when choosing a route.</span>
+      </div>
       <canvas aria-label="Search grid" aria-describedby="instructions description">Canvas support is required to display the grid.</canvas>
       <p id="result" role="status"></p>
       <ul aria-label="Grid legend">
         <li><i class="start"></i>Start</li>
         <li><i class="goal"></i>Goal</li>
         <li><i class="wall"></i>Wall</li>
+        <li><i class="heavy"></i>Heavy · 5</li>
         <li><i class="visited"></i>Visited</li>
         <li><i class="path"></i><span id="path-label">Shortest path</span></li>
       </ul>
-      <p id="instructions">Drag from an empty cell to draw walls. Start on a wall to erase. Drag either marker to move it.</p>
+      <p id="instructions">Drag to paint. Start on matching terrain to erase it, or select Eraser. Drag markers onto normal cells.</p>
       <p id="description" hidden></p>
     </section>
   </main>

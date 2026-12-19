@@ -24,7 +24,7 @@ function clearResult() {
   progress.value = 0;
   const isDFS = algorithm.value === "dfs";
   runButton.textContent = isDFS ? "Run DFS" : "Run BFS";
-  pathLabel.textContent = isDFS ? "DFS path" : "Shortest path";
+  pathLabel.textContent = isDFS ? "DFS path" : "Fewest steps";
   statusLine.textContent = isDFS
     ? "Depth-first search follows one branch at a time. Its route may be longer."
     : "Breadth-first search finds a route with the fewest steps.";
@@ -51,7 +51,7 @@ function scheduleFrame(run) {
       const distance = path.length - 1;
       const summary = distance < 0 ? "No path" :
         pathLabel.textContent + ": " + distance + (distance === 1 ? " step" : " steps");
-      statusLine.textContent = summary + " · Visited: " + visits;
+      statusLine.textContent = summary + (distance < 0 ? "" : " · Cost: " + run.result.cost) + " · Visited: " + visits;
       return;
     }
     const phase = visits < visited.length ? "Exploring cells…" : "Tracing path…";

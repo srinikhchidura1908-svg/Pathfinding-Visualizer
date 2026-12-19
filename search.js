@@ -27,7 +27,11 @@ function search({ cells, start, goal }, algorithm) {
     const count = execute(walls, rows, cols, index(start), index(goal),
       visits, path, length);
     const read = (ptr, n) => Array.from(heap.subarray(ptr / 4, ptr / 4 + n), point);
-    return { visited: read(visits, count), path: read(path, heap[length / 4]) };
+    const route = read(path, heap[length / 4]);
+    // Charge only for entering cells, never for the starting cell.
+    const cost = route.length ? route.slice(1).reduce((sum, { row, col }) =>
+      sum + (cells[row][col] === "heavy" ? 5 : 1), 0) : null;
+    return { visited: read(visits, count), path: route, cost };
   } finally {
     engine._free(walls);
   }
