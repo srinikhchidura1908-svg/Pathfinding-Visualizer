@@ -8,6 +8,11 @@ const progress = document.querySelector("progress");
 const algorithm = document.querySelector("#algorithm");
 const runButton = document.querySelector("#run");
 const pathLabel = document.querySelector("#path-label");
+const algorithms = {
+  bfs: { name: "BFS", label: "Fewest steps", hint: "Breadth-first search finds a route with the fewest steps." },
+  dfs: { name: "DFS", label: "DFS path", hint: "Depth-first search follows one branch at a time. Its route may be longer." },
+  dijkstra: { name: "Dijkstra", label: "Minimum-cost path", hint: "Dijkstra finds the lowest total cost, even if it takes more steps." }
+};
 let playback = null;
 
 function stopPlayback() {
@@ -22,12 +27,10 @@ function clearResult() {
   searchResult = null;
   clearButton.disabled = true;
   progress.value = 0;
-  const isDFS = algorithm.value === "dfs";
-  runButton.textContent = isDFS ? "Run DFS" : "Run BFS";
-  pathLabel.textContent = isDFS ? "DFS path" : "Fewest steps";
-  statusLine.textContent = isDFS
-    ? "Depth-first search follows one branch at a time. Its route may be longer."
-    : "Breadth-first search finds a route with the fewest steps.";
+  const info = algorithms[algorithm.value] || algorithms.bfs;
+  runButton.textContent = "Run " + info.name;
+  pathLabel.textContent = info.label;
+  statusLine.textContent = info.hint;
 }
 
 function scheduleFrame(run) {

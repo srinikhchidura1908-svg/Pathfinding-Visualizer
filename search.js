@@ -6,6 +6,8 @@ const ready = (typeof module === "undefined"
   ? createPathfinding()
   : require("./wasm/pathfinding.js")()).then(instance => { engine = instance; });
 
+const entryCost = cell => cell === "wall" ? 0 : cell === "heavy" ? 5 : 1;
+
 function search({ cells, start, goal }, algorithm) {
   const rows = cells.length;
   const cols = cells[0].length;
@@ -13,27 +15,29 @@ function search({ cells, start, goal }, algorithm) {
   const index = cell => cell.row * cols + cell.col;
   const point = id => ({ row: Math.floor(id / cols), col: id % cols });
 
-  // One allocation for walls, visits, path, and the path length (32-bit ints).
+  // One allocation for terrain, visits, path, and the path length (32-bit ints).
   const bytes = size * Int32Array.BYTES_PER_ELEMENT;
-  const walls = engine._malloc(3 * bytes + 4);
-  if (!walls) throw new Error("Cannot allocate search buffers");
+  const terrain = engine._malloc(3 * bytes + 4);
+  if (!terrain) throw new Error("Cannot allocate search buffers");
   try {
-    const visits = walls + bytes;
+    const visits = terrain + bytes;
     const path = visits + bytes;
     const length = path + bytes;
     const heap = engine.HEAP32;
-    heap.set(cells.flat().map(cell => Number(cell === "wall")), walls / 4);
-    const execute = algorithm === 'dfs' ? engine._dfs : engine._bfs;
-    const count = execute(walls, rows, cols, index(start), index(goal),
+    // BFS and DFS take a wall mask. Dijkstra takes positive costs and zero for walls.
+    const encode = algorithm === "dijkstra" ? entryCost : cell => Number(cell === "wall");
+    heap.set(cells.flat().map(encode), terrain / 4);
+    const execute = { bfs: engine._bfs, dfs: engine._dfs, dijkstra: engine._dijkstra }[algorithm];
+    const count = execute(terrain, rows, cols, index(start), index(goal),
       visits, path, length);
     const read = (ptr, n) => Array.from(heap.subarray(ptr / 4, ptr / 4 + n), point);
     const route = read(path, heap[length / 4]);
     // Charge only for entering cells, never for the starting cell.
     const cost = route.length ? route.slice(1).reduce((sum, { row, col }) =>
-      sum + (cells[row][col] === "heavy" ? 5 : 1), 0) : null;
+      sum + entryCost(cells[row][col]), 0) : null;
     return { visited: read(visits, count), path: route, cost };
   } finally {
-    engine._free(walls);
+    engine._free(terrain);
   }
 }
 
