@@ -28,6 +28,7 @@
           <select id="algorithm">
             <option value="bfs">Breadth-first search (BFS)</option>
             <option value="dfs">Depth-first search (DFS)</option>
+            <option value="dijkstra">Dijkstra</option>
           </select>
         </label>
         <button id="run" disabled type="button">Run BFS</button>
@@ -57,7 +58,7 @@
             <option value="empty">Eraser</option>
           </select>
         </label>
-        <span>Normal cells cost 1. Heavy cells cost 5. BFS and DFS ignore costs when choosing a route.</span>
+        <span>Normal cells cost 1. Heavy cells cost 5. Dijkstra minimizes cost. BFS and DFS ignore weights.</span>
       </div>
       <canvas aria-label="Search grid" aria-describedby="instructions description">Canvas support is required to display the grid.</canvas>
       <p id="result" role="status"></p>
