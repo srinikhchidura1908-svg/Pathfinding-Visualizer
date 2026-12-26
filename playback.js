@@ -11,6 +11,7 @@ const pathLabel = document.querySelector("#path-label");
 const algorithms = {
   bfs: { name: "BFS", label: "Fewest steps", hint: "Breadth-first search finds a route with the fewest steps." },
   dfs: { name: "DFS", label: "DFS path", hint: "Depth-first search follows one branch at a time. Its route may be longer." },
+  astar: { name: "A*", label: "Minimum-cost path", hint: "A* uses Manhattan distance to guide the search toward the goal." },
   dijkstra: { name: "Dijkstra", label: "Minimum-cost path", hint: "Dijkstra finds the lowest total cost, even if it takes more steps." }
 };
 let playback = null;

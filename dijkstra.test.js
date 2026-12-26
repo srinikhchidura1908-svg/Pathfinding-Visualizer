@@ -56,6 +56,18 @@ test("minimum costs and valid routes on every 3x3 terrain layout with fixed corn
     const costs = terrain.map(cell => ({ empty: 1, heavy: 5, wall: Infinity })[cell]);
     const { cost, path, visited } = search(board, "dijkstra");
     assert.equal(cost, reference(costs), "layout " + mask);
+    const astar = search(board, "astar");
+    assert.equal(astar.cost, cost, "A* layout " + mask);
+    assert.equal(new Set(astar.visited.map(p => p.row * 3 + p.col)).size, astar.visited.length);
+    if (cost === null) assert.deepEqual(astar.path, []);
+    else {
+      assert.deepEqual(astar.path[0], board.start);
+      assert.deepEqual(astar.path.at(-1), board.goal);
+      for (let i = 1; i < astar.path.length; i++) {
+        const a = astar.path[i - 1], b = astar.path[i];
+        assert.equal(Math.abs(a.row - b.row) + Math.abs(a.col - b.col), 1);
+      }
+    }
     const ids = visited.map(p => p.row * 3 + p.col);
     assert.equal(new Set(ids).size, ids.length);
     assert.ok(ids.every(id => Number.isFinite(costs[id])));
@@ -70,4 +82,15 @@ test("minimum costs and valid routes on every 3x3 terrain layout with fixed corn
       assert.equal(Math.abs(a.row - b.row) + Math.abs(a.col - b.col), 1);
     }
   }
+});
+
+test("A* follows a direct open route with fewer visits than Dijkstra", () => {
+  const board = {
+    cells: Array.from({ length: 17 }, () => Array(35).fill("empty")),
+    start: { row: 8, col: 7 }, goal: { row: 8, col: 27 }
+  };
+  const result = search(board, "astar");
+  assert.equal(result.cost, 20);
+  assert.equal(result.visited.length, 21);
+  assert.ok(result.visited.length < search(board, "dijkstra").visited.length);
 });
