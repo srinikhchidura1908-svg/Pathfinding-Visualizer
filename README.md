@@ -1,9 +1,9 @@
 # Pathfinding-Visualizer
-An interactive pathfinding visualizer using HTML5 Canvas and JavaScript, with BFS, DFS and Dijkstra implemented in C++ and compiled to WebAssembly.
+An interactive pathfinding visualizer using HTML5 Canvas and JavaScript, with BFS, DFS, Dijkstra and A* implemented in C++ and compiled to WebAssembly.
 
 ## Running the visualizer
 
-Open index.html in a browser and choose BFS, DFS or Dijkstra from the Algorithm menu. BFS minimizes steps. DFS explores one branch at a time. Dijkstra minimizes total cost. DFS may find a longer path. Switching algorithms keeps walls and endpoints. JavaScript handles the canvas and input.
+Open index.html in a browser and choose BFS, DFS, Dijkstra or A* from the Algorithm menu. BFS minimizes steps. DFS explores one branch at a time. Dijkstra and A* minimize total cost. A* estimates remaining steps using Manhattan distance. DFS may find a longer path. Switching algorithms keeps walls and endpoints. JavaScript handles the canvas and input.
 The compiled module is embedded
 in wasm/pathfinding.js so the page also works offline.
 

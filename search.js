@@ -24,10 +24,10 @@ function search({ cells, start, goal }, algorithm) {
     const path = visits + bytes;
     const length = path + bytes;
     const heap = engine.HEAP32;
-    // BFS and DFS take a wall mask. Dijkstra takes positive costs and zero for walls.
-    const encode = algorithm === "dijkstra" ? entryCost : cell => Number(cell === "wall");
+    // BFS and DFS take a wall mask. Dijkstra and A* take positive costs and zero for walls.
+    const encode = ["dijkstra", "astar"].includes(algorithm) ? entryCost : cell => Number(cell === "wall");
     heap.set(cells.flat().map(encode), terrain / 4);
-    const execute = { bfs: engine._bfs, dfs: engine._dfs, dijkstra: engine._dijkstra }[algorithm];
+    const execute = { bfs: engine._bfs, dfs: engine._dfs, dijkstra: engine._dijkstra, astar: engine._astar }[algorithm];
     const count = execute(terrain, rows, cols, index(start), index(goal),
       visits, path, length);
     const read = (ptr, n) => Array.from(heap.subarray(ptr / 4, ptr / 4 + n), point);
