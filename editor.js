@@ -37,11 +37,11 @@ function extendStroke(cell) {
   if (cell) {
     if (stroke.marker) {
       if (!markerAt(cell) && board.cells[cell.row][cell.col] === "empty") {
-        clearResult();
+        invalidateBoardResults();
         board[stroke.marker] = cell;
       }
     } else {
-      clearResult();
+      invalidateBoardResults();
       paintLine(stroke.last || cell, cell, stroke.terrain);
     }
     renderBoard();
@@ -85,7 +85,12 @@ for (const type of ["pointercancel", "lostpointercapture"]) {
 
 document.querySelector("#reset").addEventListener("click", () => {
   stroke = null;
-  clearResult();
+  invalidateBoardResults();
   Object.assign(board, createBoard(board.rows, board.columns));
   renderBoard();
 });
+
+function invalidateBoardResults() {
+  clearResult();
+  if (!comparison.hidden) hideComparison();
+}

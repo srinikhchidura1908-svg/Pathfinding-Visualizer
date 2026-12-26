@@ -8,7 +8,7 @@ const ready = (typeof module === "undefined"
 
 const entryCost = cell => cell === "wall" ? 0 : cell === "heavy" ? 5 : 1;
 
-function search({ cells, start, goal }, algorithm) {
+function search({ cells, start, goal }, algorithm, benchmark = false) {
   const rows = cells.length;
   const cols = cells[0].length;
   const size = rows * cols;
@@ -28,13 +28,29 @@ function search({ cells, start, goal }, algorithm) {
     const encode = ["dijkstra", "astar"].includes(algorithm) ? entryCost : cell => Number(cell === "wall");
     heap.set(cells.flat().map(encode), terrain / 4);
     const execute = { bfs: engine._bfs, dfs: engine._dfs, dijkstra: engine._dijkstra, astar: engine._astar }[algorithm];
-    const count = execute(terrain, rows, cols, index(start), index(goal),
+    const run = () => execute(terrain, rows, cols, index(start), index(goal),
       visits, path, length);
+    const count = run();
+    let milliseconds;
+    if (benchmark) {
+      // Batch calls to reduce timer rounding. Exclude conversion and rendering.
+      const samples = [];
+      for (let sample = 0; sample < 7; sample++) {
+        const begin = performance.now();
+        for (let i = 0; i < 25; i++) run();
+        samples.push((performance.now() - begin) / 25);
+      }
+      milliseconds = samples.sort((a, b) => a - b)[3];
+    }
     const read = (ptr, n) => Array.from(heap.subarray(ptr / 4, ptr / 4 + n), point);
     const route = read(path, heap[length / 4]);
     // Charge only for entering cells, never for the starting cell.
     const cost = route.length ? route.slice(1).reduce((sum, { row, col }) =>
       sum + entryCost(cells[row][col]), 0) : null;
+    if (benchmark) {
+      return { visited: count, reachable: route.length > 0,
+        steps: route.length ? route.length - 1 : null, cost, milliseconds };
+    }
     return { visited: read(visits, count), path: route, cost };
   } finally {
     engine._free(terrain);
@@ -46,6 +62,7 @@ if (typeof module !== "undefined") {
 } else {
   ready.then(() => {
     document.querySelector("#run").disabled = false;
+    document.querySelector("#compare").disabled = false;
   }).catch(error => {
     document.querySelector("#result").textContent = "Search could not load. Reload the page to retry.";
     console.error(error);
