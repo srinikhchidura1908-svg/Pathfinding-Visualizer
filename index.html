@@ -9,6 +9,7 @@
   <script defer src="search.js"></script>
   <script defer src="grid.js"></script>
   <script defer src="playback.js"></script>
+  <script defer src="comparison.js"></script>
   <script defer src="editor.js"></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
           </select>
         </label>
         <button id="run" disabled type="button">Run BFS</button>
+        <button id="compare" type="button" disabled aria-controls="comparison" aria-expanded="false">Compare all</button>
         <button id="reset" type="button">Reset board</button>
       </div>
 
@@ -63,6 +65,16 @@
       </div>
       <canvas aria-label="Search grid" aria-describedby="instructions description">Canvas support is required to display the grid.</canvas>
       <p id="result" role="status"></p>
+      <div id="comparison" hidden>
+        <div class="table-wrap">
+          <table>
+            <caption>All algorithms on this board</caption>
+            <thead><tr><th>Algorithm</th><th>Route</th><th>Visited</th><th>Steps</th><th>Cost</th><th>Time (ms)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p>Browser-dependent time per search, median of 7 batches of 25 runs. Animation is excluded.</p>
+      </div>
       <ul aria-label="Grid legend">
         <li><i class="start"></i>Start</li>
         <li><i class="goal"></i>Goal</li>

@@ -18,3 +18,7 @@ directory if it is outside %LOCALAPPDATA%\emsdk. From the project folder run:
     node --test
 
 Commit the regenerated bundle with C++ changes. Reload the page after rebuilding.
+
+## Comparing searches
+
+Select Compare all to run all four algorithms on a snapshot of the current board. The table shows reachability, expanded cells, steps, route cost and time. Edits invalidate the results. The browser measures seven batches of 25 WebAssembly calls after a warm-up and reports the median per-call time. The measurement excludes board conversion, drawing and animation. Timing varies with browser and device.
